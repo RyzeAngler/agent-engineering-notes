@@ -1,59 +1,31 @@
-# 📜 Dobby 的成道书
+# Dobby的成道书
 
-## Agent Engineering Notes
+## 序
 
-一套从真实工程实践中整理出来的 Agent 开发与系统设计笔记。
+我不想把这本书写成一本教人调用某个框架 API 的手册，而是想把自己在智能体工程中的实践、踩坑和重新理解逐步整理下来。从模型、提示词、工具和能力接入开始，再继续讨论上下文、记忆、运行时、编排、生产化、可观测与评估，最终回答一个更根本的问题：**怎样把一个会调用模型的程序，做成能够长期运行、可靠交付并持续演进的智能体系统。**
 
-怎样把一个会调用模型的程序，做成能够长期运行、可靠交付并持续演进的智能体系统？
+我会持续修订这本书。很多章节都来自真实工程中的问题、踩坑和重新理解；所谓“成道”，也不是得到一套永远正确的答案，而是在一次次构建、运行、验证和复盘中，让自己对智能体的理解越来越接近本质。
 
-**当前版本：`20260821.v1` · 持续更新中**
+![](assets/images/dobby-daoshu-cover.png)
 
-![Feature image｜Dobby 的成道书](assets/images/dobby-daoshu-cover.png)
+## 知识体系架构
 
-## 这是什么
+整本教程不会按照某个框架的 API 顺序展开。我把一个完整的智能体工程体系拆成七个相互支撑的层次：从模型与提示词开始，向上连接工具与外部能力，组织记忆和上下文，建立状态、Runtime与多智能体编排，再把这些能力组装成具备稳定入口、持久化和交付能力的Agent应用；多个应用出现重复依赖以后，再抽象出Gateway和共享基础设施，最后通过观测、评估和数据反馈持续优化。七个部分共同覆盖从单个Agent到可长期运行系统的完整链路。
 
-这不是某个 Agent 框架的 API 手册，也不是一套固定不变的架构答案。内容从模型、Prompt、Tool 和外部能力接入开始，逐步讨论上下文、记忆、Runtime、执行编排、生产化、可观测性与评估。
+![](assets/images/agent-engineering-architecture.png)
 
-很多章节来自真实工程中的问题、踩坑和重新理解。这里更关注系统边界、状态流转、可靠性和工程取舍，而不是单纯增加 Prompt 或 Agent 数量。
+## 阅读方式
 
-## 知识体系
+本书按照“概念基础 → 能力构建 → 记忆与上下文 → 执行编排 → 应用工程 → 基础设施 → 观测评估”的顺序阅读。单个Agent先被组装成具备入口、状态、持久化和交付能力的应用；当多个应用开始重复依赖模型访问、MCP连接、Skill分发、长期记忆和知识检索时，再把这些共性能力抽离为共享基础设施。正文中的代码分为两类：用于解释边界和流程的示意代码，以及标明依赖、版本和运行条件后才可视为可运行的参考实现。两者不应混同。
 
-整本内容不会按照某个框架的 API 顺序展开，而是按照一个 Agent 系统从能力到运行、从运行到生产化的演进过程组织：
+## 全书目录
 
-![Agent Engineering 知识体系架构](assets/images/agent-engineering-architecture.png)
+- [第一部分｜Agent基础：定义、边界与工程化](docs/01-understand-agent/README.md)
+- [第二部分｜Agent构建：模型、Prompt与能力系统](docs/02-build-agent/README.md)
+- [第三部分｜Agent上下文：记忆、构建与压缩](docs/03-context-and-memory/README.md)
+- [第四部分｜Agent运行：Runtime、状态与多智能体编排](docs/04-runtime-and-orchestration/README.md)
+- [第五部分｜Agent应用：从能力组装到可运行服务](docs/05-agent-application/README.md)
+- [第六部分｜Agent平台：基础设施与共享服务](docs/06-agent-platform/README.md)
+- [第七部分｜Agent质量：观测、评估与持续优化](docs/07-observability-and-evaluation/README.md)
 
-| 部分 | 主题 |
-| --- | --- |
-| 第一部分 | [理解 Agent：概念、边界与执行闭环](docs/01-understand-agent/README.md) |
-| 第二部分 | [构建 Agent](docs/02-build-agent/README.md) |
-| 第三部分 | [管理 Agent 的上下文与记忆](docs/03-context-and-memory/README.md) |
-| 第四部分 | [Agent 的执行与多智能体编排](docs/04-runtime-and-orchestration/README.md) |
-| 第五部分 | [从 Agent 能力到可运行应用](docs/05-agent-application/README.md) |
-| 第六部分 | [观察、评估与优化](docs/06-observability-and-evaluation/README.md) |
-| 第七部分 | [从 Agent 工程到 Agent 应用](docs/07-agent-platform/README.md) |
-
-## 核心关注点
-
-- Agent 与一次 LLM 调用、Chat 和 Workflow 的边界；
-- 模型、Prompt、Tool、MCP 和 Skill 的职责划分；
-- Context、Memory、RAG、Compaction 与状态之间的关系；
-- Runtime、执行状态、Checkpoint、恢复、取消和审批；
-- 多智能体协作、任务编排和动态执行图；
-- 从 Agent 能力到 TUI、HTTP API 和可运行应用；
-- 生产环境中的可靠性、安全性、可观测性和评估。
-
-## 阅读建议
-
-建议按目录顺序阅读。第一部分先建立 Agent 的工程视角，第二至第六部分逐步进入构建、上下文、运行时、应用架构、观测与评估。第七部分属于后续计划。
-
-这份内容会持续修订。文中的设计原则、代码和架构示例应结合具体业务、风险和技术环境判断，不应直接替代生产系统中的安全审查与工程验证。
-
-出版审核修改记录见[本地审核清单](PUBLICATION_REVIEW.md)。
-
-## 参与讨论
-
-欢迎通过 GitHub Issue、Discussion 或 Pull Request 反馈问题、补充案例和提出不同观点。
-
-## 许可证
-
-本仓库中的文档内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可证：允许分享和改编，但不得用于商业目的，且改编作品必须以相同许可证发布。
+---
